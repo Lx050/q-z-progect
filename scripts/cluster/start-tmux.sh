@@ -19,9 +19,11 @@ OPENCLAW_BIN="${QZ_OPENCLAW_BIN:-openclaw}"
 QINCHUAN_LOG="$STATE_DIR/logs/qinchuan.log"
 ZHIXIA_LOG="$STATE_DIR/logs/zhixia.log"
 ROUTER_LOG="$STATE_DIR/logs/router.log"
+QINCHUAN_PORT="${QZ_QINCHUAN_PORT:-18789}"
+ZHIXIA_PORT="${QZ_ZHIXIA_PORT:-18790}"
 
-QINCHUAN_CMD="cd '$QINCHUAN_DIR' && set -a && source '$STATE_DIR/qinchuan.env' && set +a && '$OPENCLAW_BIN' serve --name qinchuan >>'$QINCHUAN_LOG' 2>&1"
-ZHIXIA_CMD="cd '$ZHIXIA_DIR' && set -a && source '$STATE_DIR/zhixia.env' && set +a && '$OPENCLAW_BIN' serve --name zhixia >>'$ZHIXIA_LOG' 2>&1"
+QINCHUAN_CMD="cd '$QINCHUAN_DIR' && set -a && source '$STATE_DIR/qinchuan.env' && set +a && '$OPENCLAW_BIN' --profile qinchuan gateway run --allow-unconfigured --port '$QINCHUAN_PORT' --force >>'$QINCHUAN_LOG' 2>&1"
+ZHIXIA_CMD="cd '$ZHIXIA_DIR' && set -a && source '$STATE_DIR/zhixia.env' && set +a && '$OPENCLAW_BIN' --profile zhixia gateway run --allow-unconfigured --port '$ZHIXIA_PORT' --force >>'$ZHIXIA_LOG' 2>&1"
 ROUTER_CMD="cd '$ROOT_DIR' && python3 cluster/router.py --serve --db '$STATE_DIR/router/claims.db' >>'$ROUTER_LOG' 2>&1"
 
 tmux new-session -d -s "$SESSION_NAME" -n qinchuan "bash -lc \"$QINCHUAN_CMD\""

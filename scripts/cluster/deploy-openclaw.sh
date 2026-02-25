@@ -9,7 +9,14 @@ mkdir -p "$STATE_DIR"
 
 echo "[1/4] Installing OpenClaw if missing"
 if ! command -v openclaw >/dev/null 2>&1; then
-  bash -lc "$INSTALL_CMD"
+  # The official installer may end with an interactive setup step that
+  # exits non-zero in non-TTY environments; continue if binary is installed.
+  if ! bash -lc "$INSTALL_CMD"; then
+    if ! command -v openclaw >/dev/null 2>&1; then
+      echo "OpenClaw install failed" >&2
+      exit 1
+    fi
+  fi
 else
   echo "openclaw already installed"
 fi

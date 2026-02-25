@@ -16,10 +16,10 @@ if ! git -C "$ROOT_DIR" show-ref --quiet refs/heads/runtime/zhixia; then
   git -C "$ROOT_DIR" branch runtime/zhixia
 fi
 
-if [[ ! -d "$QINCHUAN_DIR/.git" ]]; then
+if [[ ! -e "$QINCHUAN_DIR" ]]; then
   git -C "$ROOT_DIR" worktree add "$QINCHUAN_DIR" runtime/qinchuan
 fi
-if [[ ! -d "$ZHIXIA_DIR/.git" ]]; then
+if [[ ! -e "$ZHIXIA_DIR" ]]; then
   git -C "$ROOT_DIR" worktree add "$ZHIXIA_DIR" runtime/zhixia
 fi
 
