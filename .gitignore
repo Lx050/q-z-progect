@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local runtime state
+.qz-cluster/
+*.log
+
+# worktree runtime dirs
+q-z-progect-worktrees/
